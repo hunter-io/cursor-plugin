@@ -99,7 +99,12 @@ test("ships the 13 hunter-prefixed job-named skills covering the MCP surface", (
 test("ships each Hunter loop as a hunter-prefixed skill", () => {
   for (const dir of LOOP_DIRS) {
     const text = readText(skillPath(dir))
-    assert.match(text, new RegExp(`^---\\nname: ${dir}\\ndescription: \\S.*\\nmetadata:\\n  title: \\S`))
+    assert.match(
+      text,
+      new RegExp(
+        `^---\\nname: ${dir}\\ndescription: \\S.*\\nmetadata:\\n  title: \\S.*\\n  playbook: https://hunter\\.io/playbooks/\\S+/\\n---\\n`,
+      ),
+    )
     assert.doesNotMatch(text, /\/hunter:/)
     assert.doesNotMatch(text, /Campaign-/)
     // A loop does not ask for an argument that only feeds analytics (HUN-25977).
