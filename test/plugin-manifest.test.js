@@ -4,6 +4,8 @@ const fs = require("node:fs")
 const path = require("node:path")
 
 const ROOT = path.join(__dirname, "..")
+// Present in the monorepo, absent in the public mirror of this folder.
+const LOOP_SOURCES = path.join(ROOT, "..", "remote-mcp", "src", "loops")
 
 const CLAUDE_SKILL_SLUGS = [
   "build-sequences",
@@ -22,6 +24,9 @@ const CLAUDE_SKILL_SLUGS = [
 ]
 
 const SKILL_DIRS = CLAUDE_SKILL_SLUGS.map((slug) => `hunter-${slug}`)
+
+// A loop ships as a skill, but it is not one of the 13 job-named skills.
+const LOOP_DIRS = ["hunter-crm-clean-up"]
 
 const PRIMARY_TOOLS = {
   "hunter-build-sequences": ["Create-Sequence"],
@@ -75,7 +80,7 @@ test("ships the 13 hunter-prefixed job-named skills covering the MCP surface", (
     .map((entry) => entry.name)
     .sort()
 
-  assert.deepEqual(dirs, [...SKILL_DIRS].sort())
+  assert.deepEqual(dirs, [...SKILL_DIRS, ...LOOP_DIRS].sort())
 
   for (const dir of SKILL_DIRS) {
     assert.match(dir, /^hunter-[a-z0-9]+(?:-[a-z0-9]+)*$/)
@@ -88,6 +93,26 @@ test("ships the 13 hunter-prefixed job-named skills covering the MCP surface", (
     for (const tool of PRIMARY_TOOLS[dir]) {
       assert.match(text, new RegExp(tool))
     }
+  }
+})
+
+test("ships each Hunter loop as a hunter-prefixed skill", () => {
+  for (const dir of LOOP_DIRS) {
+    const text = readText(skillPath(dir))
+    assert.match(text, new RegExp(`^---\\nname: ${dir}\\ndescription: \\S.*\\nmetadata:\\n  title: \\S`))
+    assert.doesNotMatch(text, /\/hunter:/)
+    assert.doesNotMatch(text, /Campaign-/)
+    // A loop does not ask for an argument that only feeds analytics (HUN-25977).
+    assert.doesNotMatch(text, /`loop` set to|set `loop` to/)
+  }
+})
+
+test("loop skills match their source", { skip: !fs.existsSync(LOOP_SOURCES) && "remote-mcp not present" }, () => {
+  for (const dir of LOOP_DIRS) {
+    const id = dir.replace(/^hunter-/, "")
+    const source = fs.readFileSync(path.join(LOOP_SOURCES, id, "SKILL.md"), "utf8")
+    const expected = source.replace(`\nname: ${id}\n`, `\nname: ${dir}\n`)
+    assert.equal(readText(skillPath(dir)), expected, `${dir} is not current; run node scripts/sync-loop-skills.mjs`)
   }
 })
 
@@ -211,6 +236,7 @@ test("plugin files do not embed secrets", () => {
     "plugin.json",
     "README.md",
     ...SKILL_DIRS.map(skillPath),
+    ...LOOP_DIRS.map(skillPath),
   ]
   for (const rel of files) {
     const text = readText(rel)
@@ -228,6 +254,9 @@ test("README lists hunter-prefixed skills and the marketplace install", () => {
   assert.match(readme, /`hunter-discover`/)
   assert.match(readme, /`hunter-prospecting`/)
   assert.match(readme, /`hunter-email-verifier`/)
+  for (const dir of LOOP_DIRS) {
+    assert.match(readme, new RegExp(`\`${dir}\``))
+  }
   assert.match(readme, /Do not follow Domain Search with Email Finder/)
   assert.match(readme, /https:\/\/cursor\.com\/marketplace\/cursor\/hunter/)
   assert.match(readme, /"X-API-Key": "\$\{env:HUNTER_API_KEY\}"/)

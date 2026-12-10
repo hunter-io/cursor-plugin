@@ -1,7 +1,7 @@
 {
   "name": "hunter",
   "displayName": "Hunter",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Find and verify professional email addresses, search contacts by domain, enrich company and person data, organize leads and lists, run outreach sequences, and push to your CRM -- directly in Cursor.",
   "author": {
     "name": "Hunter.io",
