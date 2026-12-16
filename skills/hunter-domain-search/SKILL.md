@@ -60,7 +60,7 @@ If the payload has domain-level `accept_all: true`, say so above the table: this
 ## Next Actions
 1. Show more contacts (use offset to paginate)
 2. Filter by department (e.g., "show me the marketing team")
-3. Verify email addresses that have no `verification.status`, or whose status is stale/`unknown` (0.5 credits each; skip role/group addresses). Skip `Email-Verifier` when Domain Search already returned a fresh `valid`, `accept_all`, or `invalid`.
+3. Verify email addresses that have no `verification.status`, or whose status is stale/`unknown` (0.5 credits each; skip role addresses such as `info@` unless the user asked to verify them). Skip `Email-Verifier` when Domain Search already returned a fresh `valid`, `accept_all`, or `invalid`.
 4. Save contacts as leads (Create-Lead-If-Missing — adds without overwriting existing leads)
 5. Enrich Stripe with company details (Company-Enrichment)
 ```

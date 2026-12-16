@@ -18,7 +18,7 @@ Check whether an email address is deliverable before you send to it. Call the Hu
 
 1. **Parse the input.** Extract the `email` address(es).
 
-2. **Skip role/group addresses** such as `info@`, `support@`, `hello@`, `sales@`, `admin@`, `contact@`. Do not call `Email-Verifier` for them — deliverability is not meaningful and the result is typically `accept_all` (a billed outcome). Tell the user it is a shared inbox, not a personal mailbox.
+2. **Role addresses** such as `info@`, `support@`, `hello@`, `sales@`, `admin@`, `contact@` or `geral@`: verify them when the user asks. When you pick the addresses yourself, skip role addresses: the result is often `accept_all`, which is billed. Tell the user it is a shared inbox, not a personal mailbox.
 
 3. **If there is more than one remaining address,** count them and ask once for approval before calling the tool. Example: "I'll verify 12 addresses (up to 6 credits at 0.5 each on current plans, or 12 verification credits on a legacy two-bucket plan). Proceed?" Do not start the loop until the user confirms. A single address can be verified immediately. Before a bulk run, call `Get-Usage` and read `remaining`. On current plans use `requests.credits.remaining` and estimate N × 0.5. On a legacy two-bucket plan use `requests.verifications.remaining` and estimate N × 1. Do not compute `available - used`. If remaining cannot cover the estimate, stop and tell the user — do not start a loop that will fail partway through.
 
@@ -74,7 +74,7 @@ Safe to send. This email address is deliverable with high confidence.
 
 ## Credit Cost
 
-Costs 0.5 credits per email on current (unified) plans, or 1 verification credit on a legacy two-bucket plan — only charged for valid, invalid, or accept_all results. `webmail: true` is billed as valid. `unknown`, in-progress retries, errors, and skipped role addresses are not billed.
+Costs 0.5 credits per email on current (unified) plans, or 1 verification credit on a legacy two-bucket plan — only charged for valid, invalid, or accept_all results. `webmail: true` is billed as valid. `unknown`, in-progress retries, and errors are not billed.
 
 ## Success Criteria
 

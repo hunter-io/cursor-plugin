@@ -50,7 +50,7 @@ Report progress for multi-company searches: "Searching stripe.com... found 15 co
 
 Before counting or verifying, drop addresses that must not go to `Email-Verifier`:
 
-- Role/group addresses (`info@`, `support@`, `hello@`, etc.)
+- Role addresses (`info@`, `support@`, `hello@`, etc.), unless the user asked to verify them — they often return a billed `accept_all`
 - Domain Search rows already `accept_all`, plus every row from a domain-level catch-all (`accept_all: true` on the search) that is not already a high-confidence `valid` — re-verify returns the same billed `accept_all`
 - Domain Search rows already `invalid`
 - Domain Search rows already `valid` with `confidence` ≥ 90 — Domain Search only emits a fresh status, so those are trusted
