@@ -26,7 +26,7 @@ const CLAUDE_SKILL_SLUGS = [
 const SKILL_DIRS = CLAUDE_SKILL_SLUGS.map((slug) => `hunter-${slug}`)
 
 // A loop ships as a skill, but it is not one of the 13 job-named skills.
-const LOOP_DIRS = ["hunter-crm-clean-up"]
+const LOOP_DIRS = ["hunter-clone-last-win", "hunter-crm-clean-up"]
 
 const PRIMARY_TOOLS = {
   "hunter-build-sequences": ["Create-Sequence"],

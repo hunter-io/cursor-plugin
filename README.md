@@ -2,7 +2,7 @@
 
 Hunter MCP connects Cursor to your Hunter account through the Model Context Protocol (MCP). Ask in plain language, and the Cursor agent can find companies and people, find and verify email addresses, and enrich contacts. It can also organize leads and lists, run email sequences, and push leads to your CRM.
 
-This plugin connects Cursor to the hosted Hunter MCP server. It ships the same **13 job-named skills** as the Claude plugin (`/hunter:email-finder` there is `hunter-email-finder` here). Cursor does not namespace skills with the plugin name, so every skill id is `hunter-` plus the Claude skill name. The plugin also ships the CRM clean-up loop as the skill `hunter-crm-clean-up`.
+This plugin connects Cursor to the hosted Hunter MCP server. It ships the same **13 job-named skills** as the Claude plugin (`/hunter:email-finder` there is `hunter-email-finder` here). Cursor does not namespace skills with the plugin name, so every skill id is `hunter-` plus the Claude skill name. The plugin also ships two loops as the skills `hunter-crm-clean-up` and `hunter-clone-last-win`.
 
 - **Endpoint:** `https://mcp.hunter.io/mcp`
 - **Transport:** Streamable HTTP
@@ -46,7 +46,7 @@ mkdir -p ~/.cursor/plugins/local
 ln -s "$PWD/cursor-plugin" ~/.cursor/plugins/local/hunter
 ```
 
-Reload the window (**Developer: Reload Window**). Then open **Customize** and make sure that the MCP server **hunter**, the 13 `hunter-*` skills and the `hunter-crm-clean-up` loop show.
+Reload the window (**Developer: Reload Window**). Then open **Customize** and make sure that the MCP server **hunter**, the 13 `hunter-*` skills and the `hunter-crm-clean-up` and `hunter-clone-last-win` loops show.
 
 ## Authentication
 
@@ -92,8 +92,9 @@ A loop is a job with many steps that the agent can do again each week. A loop st
 | Loop | What it does | Try saying... |
 |------|-------------|---------------|
 | `hunter-crm-clean-up` | Verifies the emails in your CRM, removes the invalid contacts after you approve, and finds new people in the same roles | "Run the CRM clean-up loop" |
+| `hunter-clone-last-win` | Starts from a customer that you won, finds similar companies and the people in the role of your buyer, then gets and verifies their emails after you approve | "Clone my last win" |
 
-To read and update your CRM, the loop uses a CRM tool that you connected to Cursor. If there is no such tool, the loop uses your CRM in a browser or asks you for a CSV export of your contacts.
+To read and update your CRM, a loop uses a CRM tool that you connected to Cursor. If there is no such tool, the loop uses your CRM in a browser or asks you for a CSV export.
 
 ## Tools
 
